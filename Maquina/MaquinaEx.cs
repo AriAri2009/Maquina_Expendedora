@@ -145,7 +145,8 @@ namespace Maquina
                     }
                     else
                     {
-                        lbl_mensajes.Text = "Sin stock disponible.";
+                        lbl_Resultado.Text = "Sin stock disponible.";
+                        lbl_mensajes.Visible = false;
                     }
                 }
                 else
@@ -154,17 +155,26 @@ namespace Maquina
                     lbl_producto.Visible = true;
                     lbl_precio.Visible = true;
                     lbl_cantidad.Visible = true;
+                    lbl_mensajes.Visible = true;
 
                     lbl_producto.Text = $"Producto: {prod.Producto1}";
                     lbl_precio.Text = $"Precio: {prod.Precio:C2}";
                     lbl_cantidad.Text = $"Cantidad {cantidad}";
-                    lbl_mensajes.Text = "Saldo insuficiente. Ingrese más dinero.";
+                    lbl_Resultado.Text = "Saldo Insuficiente, no se despacha el producto.....";
+                    lbl_mensajes.Text = "Ingrese más dinero.";
                 }
             }
             else
             {
-                lbl_mensajes.Text = "Código inválido.";
+                lbl_Resultado.Text = "Código inválido.";
                 pic_producto.Image = null;
+                lbl_producto.Visible = false;
+                lbl_process.Visible = false;
+                lbl_precio.Visible = false;
+                lbl_mensajes.Visible = false;
+                lbl_codigo.Visible = false;
+                lbl_cantidad.Visible = false;
+
             }
 
             txt_dinero.Clear();
@@ -218,6 +228,13 @@ namespace Maquina
         {
             timer1.Stop();
 
+            lbl_producto.Visible = true;
+            lbl_process.Visible = true;
+            lbl_precio.Visible = true;
+            lbl_mensajes.Visible = true;
+            lbl_codigo.Visible = true;
+            lbl_cantidad.Visible = true;
+
 
             if (!string.IsNullOrEmpty(txt_dinero.Text))
             {
@@ -252,19 +269,32 @@ namespace Maquina
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dataGridView1.CurrentRow != null && dataGridView1.CurrentRow.Index != -1)
+            if (e.RowIndex >= 0)
             {
-                codSeleccionado = dataGridView1.Rows[e.RowIndex].Cells["Codigo"].Value?.ToString() ?? "";
-                txt_cantidad.Text = dataGridView1.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString() ?? "0";
-                lbl_producto.Text = "Producto: " + dataGridView1.Rows[e.RowIndex].Cells["Producto1"].Value?.ToString();
-                
-                txt_codigo.Enabled = false;
-                txt_precio.Enabled = false;
-                txt_producto.Enabled = false;
-                txt_cantidad.Enabled = true;
-                txt_cantidad.Focus();
+                try
+                {
+                    // Cambia el "Codigo" por el número de columna si te sigue dando error
+                    // Ejemplo: .Cells[0] si el código es la primera columna
+                    codSeleccionado = dataGridView1.Rows[e.RowIndex].Cells["Codigo"].Value?.ToString() ?? "";
 
+                    txt_cantidad.Text = dataGridView1.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString() ?? "0";
 
+                    // Llenar los campos de texto
+                    txt_codigo.Text = codSeleccionado;
+                    txt_producto.Text = dataGridView1.Rows[e.RowIndex].Cells["Producto1"].Value?.ToString() ?? "";
+                    txt_precio.Text = dataGridView1.Rows[e.RowIndex].Cells["Precio"].Value?.ToString() ?? "";
+
+                    // Bloqueos
+                    txt_codigo.Enabled = false;
+                    txt_producto.Enabled = false;
+                    txt_precio.Enabled = false;
+                    txt_cantidad.Enabled = true;
+                    txt_cantidad.Focus();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al seleccionar: Revisa si el nombre de la columna 'Codigo' es correcto.");
+                }
             }
         }
 
@@ -278,25 +308,21 @@ namespace Maquina
             {
                 timer1.Stop();
 
-
                 var prod = db.Productos.FirstOrDefault(p => p.Codigo == cod_Elegido);
 
                 if (prod != null)
                 {
-
+                  
                     prod.Cantidad -= 1;
+                    saldo_Usuario -= (decimal)prod.Precio; 
 
+                    db.SaveChanges(); 
+                    RefrescarGrid(); 
 
-                    decimal cambio = saldo_Usuario - (decimal)prod.Precio;
-
-                    db.SaveChanges();
-                    lbl_Resultado.Text = $"¡Compra exitosa! \nTu cambio: {cambio:C2}";
-                    lbl_process.Text = "Procesando....";
+                    lbl_Resultado.Text = $"¡Compra exitosa! Saldo restante: {saldo_Usuario:C2}";
                     lbl_mensajes.Text = "Gracias por su compra.";
-                    lbl_process.Text = "Listo!";
 
                     cod_Elegido = "";
-                    txt_dinero.Clear();
                 }
 
                 btn_enter.Enabled = true;
@@ -307,7 +333,7 @@ namespace Maquina
         {
             using (var db = new Models.ProductosMaquinaContext())
             {
-                // Traemos la lista de la base de datos y la pegamos al DataGrid
+                
                 dataGridView1.DataSource = db.Productos.ToList();
             }
         }

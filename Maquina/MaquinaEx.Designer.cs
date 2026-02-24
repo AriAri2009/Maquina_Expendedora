@@ -31,6 +31,7 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaquinaEx));
             panel1 = new Panel();
+            label21 = new Label();
             txt_cantidad = new TextBox();
             txt_precio = new TextBox();
             txt_producto = new TextBox();
@@ -125,6 +126,7 @@
             // panel1
             // 
             panel1.BackColor = Color.Ivory;
+            panel1.Controls.Add(label21);
             panel1.Controls.Add(txt_cantidad);
             panel1.Controls.Add(txt_precio);
             panel1.Controls.Add(txt_producto);
@@ -144,6 +146,18 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(960, 1071);
             panel1.TabIndex = 0;
+            // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.BackColor = Color.Transparent;
+            label21.Font = new Font("Modern No. 20", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label21.ForeColor = Color.IndianRed;
+            label21.Location = new Point(18, 816);
+            label21.Name = "label21";
+            label21.Size = new Size(402, 44);
+            label21.TabIndex = 17;
+            label21.Text = "Cuando termines, dale a \"Update\"para actualizar \r\nla cantidad dentro de la base de datos!";
             // 
             // txt_cantidad
             // 
@@ -263,7 +277,7 @@
             // 
             btn_update.Font = new Font("Modern No. 20", 12F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             btn_update.ForeColor = Color.Brown;
-            btn_update.Location = new Point(308, 835);
+            btn_update.Location = new Point(304, 877);
             btn_update.Name = "btn_update";
             btn_update.Size = new Size(99, 33);
             btn_update.TabIndex = 4;
@@ -298,7 +312,7 @@
             panel5.Controls.Add(panel7);
             panel5.Location = new Point(431, 25);
             panel5.Name = "panel5";
-            panel5.Size = new Size(514, 919);
+            panel5.Size = new Size(514, 960);
             panel5.TabIndex = 3;
             // 
             // panel7
@@ -322,13 +336,13 @@
             panel7.Controls.Add(panel3);
             panel7.Location = new Point(14, 14);
             panel7.Name = "panel7";
-            panel7.Size = new Size(486, 863);
+            panel7.Size = new Size(486, 906);
             panel7.TabIndex = 5;
             // 
             // btn_ingresar
             // 
             btn_ingresar.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_ingresar.Location = new Point(65, 800);
+            btn_ingresar.Location = new Point(65, 842);
             btn_ingresar.Name = "btn_ingresar";
             btn_ingresar.Size = new Size(104, 45);
             btn_ingresar.TabIndex = 15;
@@ -339,7 +353,7 @@
             // btn_cancel
             // 
             btn_cancel.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_cancel.Location = new Point(339, 796);
+            btn_cancel.Location = new Point(339, 838);
             btn_cancel.Name = "btn_cancel";
             btn_cancel.Size = new Size(104, 45);
             btn_cancel.TabIndex = 14;
@@ -350,7 +364,7 @@
             // btn_clear
             // 
             btn_clear.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_clear.Location = new Point(222, 745);
+            btn_clear.Location = new Point(222, 787);
             btn_clear.Name = "btn_clear";
             btn_clear.Size = new Size(104, 45);
             btn_clear.TabIndex = 13;
@@ -360,7 +374,7 @@
             // 
             // txt_dinero
             // 
-            txt_dinero.Location = new Point(138, 557);
+            txt_dinero.Location = new Point(138, 599);
             txt_dinero.Name = "txt_dinero";
             txt_dinero.Size = new Size(217, 27);
             txt_dinero.TabIndex = 6;
@@ -368,7 +382,7 @@
             // btn_enter
             // 
             btn_enter.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_enter.Location = new Point(204, 796);
+            btn_enter.Location = new Point(204, 838);
             btn_enter.Name = "btn_enter";
             btn_enter.Size = new Size(104, 45);
             btn_enter.TabIndex = 12;
@@ -379,7 +393,7 @@
             // btn_cero
             // 
             btn_cero.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_cero.Location = new Point(167, 743);
+            btn_cero.Location = new Point(167, 785);
             btn_cero.Name = "btn_cero";
             btn_cero.Size = new Size(49, 45);
             btn_cero.TabIndex = 11;
@@ -390,7 +404,7 @@
             // btn_9
             // 
             btn_9.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_9.Location = new Point(277, 692);
+            btn_9.Location = new Point(277, 734);
             btn_9.Name = "btn_9";
             btn_9.Size = new Size(49, 45);
             btn_9.TabIndex = 9;
@@ -401,7 +415,7 @@
             // btn_ocho
             // 
             btn_ocho.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_ocho.Location = new Point(222, 692);
+            btn_ocho.Location = new Point(222, 734);
             btn_ocho.Name = "btn_ocho";
             btn_ocho.Size = new Size(49, 45);
             btn_ocho.TabIndex = 8;
@@ -412,7 +426,7 @@
             // btn_7
             // 
             btn_7.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_7.Location = new Point(167, 692);
+            btn_7.Location = new Point(167, 734);
             btn_7.Name = "btn_7";
             btn_7.Size = new Size(49, 45);
             btn_7.TabIndex = 7;
@@ -423,7 +437,7 @@
             // btn_seis
             // 
             btn_seis.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_seis.Location = new Point(277, 641);
+            btn_seis.Location = new Point(277, 683);
             btn_seis.Name = "btn_seis";
             btn_seis.Size = new Size(49, 45);
             btn_seis.TabIndex = 6;
@@ -434,7 +448,7 @@
             // btn_cinco
             // 
             btn_cinco.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_cinco.Location = new Point(222, 641);
+            btn_cinco.Location = new Point(222, 683);
             btn_cinco.Name = "btn_cinco";
             btn_cinco.Size = new Size(49, 45);
             btn_cinco.TabIndex = 5;
@@ -445,7 +459,7 @@
             // btn_cuatro
             // 
             btn_cuatro.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_cuatro.Location = new Point(167, 641);
+            btn_cuatro.Location = new Point(167, 683);
             btn_cuatro.Name = "btn_cuatro";
             btn_cuatro.Size = new Size(49, 45);
             btn_cuatro.TabIndex = 4;
@@ -456,7 +470,7 @@
             // btn_tres
             // 
             btn_tres.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_tres.Location = new Point(277, 590);
+            btn_tres.Location = new Point(277, 632);
             btn_tres.Name = "btn_tres";
             btn_tres.Size = new Size(49, 45);
             btn_tres.TabIndex = 3;
@@ -467,7 +481,7 @@
             // btn_dos
             // 
             btn_dos.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_dos.Location = new Point(222, 590);
+            btn_dos.Location = new Point(222, 632);
             btn_dos.Name = "btn_dos";
             btn_dos.Size = new Size(49, 45);
             btn_dos.TabIndex = 2;
@@ -478,7 +492,7 @@
             // btn_uno
             // 
             btn_uno.Font = new Font("Modern No. 20", 12F, FontStyle.Bold);
-            btn_uno.Location = new Point(167, 590);
+            btn_uno.Location = new Point(167, 632);
             btn_uno.Name = "btn_uno";
             btn_uno.Size = new Size(49, 45);
             btn_uno.TabIndex = 1;
@@ -500,7 +514,7 @@
             panel3.Controls.Add(pro_bar);
             panel3.Location = new Point(12, 16);
             panel3.Name = "panel3";
-            panel3.Size = new Size(458, 525);
+            panel3.Size = new Size(458, 569);
             panel3.TabIndex = 0;
             // 
             // lbl_codigo
@@ -508,7 +522,7 @@
             lbl_codigo.AutoSize = true;
             lbl_codigo.Font = new Font("Determination", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_codigo.ForeColor = Color.Lime;
-            lbl_codigo.Location = new Point(154, 322);
+            lbl_codigo.Location = new Point(86, 361);
             lbl_codigo.Name = "lbl_codigo";
             lbl_codigo.Size = new Size(32, 27);
             lbl_codigo.TabIndex = 8;
@@ -520,7 +534,7 @@
             lbl_mensajes.BackColor = Color.Transparent;
             lbl_mensajes.Font = new Font("Determination", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_mensajes.ForeColor = Color.Lime;
-            lbl_mensajes.Location = new Point(12, 49);
+            lbl_mensajes.Location = new Point(12, 65);
             lbl_mensajes.Name = "lbl_mensajes";
             lbl_mensajes.Size = new Size(350, 68);
             lbl_mensajes.TabIndex = 7;
@@ -532,7 +546,7 @@
             lbl_process.BackColor = Color.Transparent;
             lbl_process.Font = new Font("Determination", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_process.ForeColor = Color.Lime;
-            lbl_process.Location = new Point(207, 481);
+            lbl_process.Location = new Point(192, 525);
             lbl_process.Name = "lbl_process";
             lbl_process.Size = new Size(52, 27);
             lbl_process.TabIndex = 6;
@@ -543,7 +557,7 @@
             lbl_cantidad.AutoSize = true;
             lbl_cantidad.Font = new Font("Determination", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_cantidad.ForeColor = Color.Lime;
-            lbl_cantidad.Location = new Point(154, 403);
+            lbl_cantidad.Location = new Point(86, 442);
             lbl_cantidad.Name = "lbl_cantidad";
             lbl_cantidad.Size = new Size(32, 27);
             lbl_cantidad.TabIndex = 5;
@@ -554,7 +568,7 @@
             lbl_producto.AutoSize = true;
             lbl_producto.Font = new Font("Determination", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_producto.ForeColor = Color.Lime;
-            lbl_producto.Location = new Point(154, 349);
+            lbl_producto.Location = new Point(86, 388);
             lbl_producto.Name = "lbl_producto";
             lbl_producto.Size = new Size(32, 27);
             lbl_producto.TabIndex = 4;
@@ -563,7 +577,7 @@
             // pic_producto
             // 
             pic_producto.BackColor = Color.Transparent;
-            pic_producto.Location = new Point(126, 118);
+            pic_producto.Location = new Point(126, 153);
             pic_producto.Name = "pic_producto";
             pic_producto.Size = new Size(198, 201);
             pic_producto.TabIndex = 3;
@@ -574,7 +588,7 @@
             lbl_precio.AutoSize = true;
             lbl_precio.Font = new Font("Determination", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_precio.ForeColor = Color.Lime;
-            lbl_precio.Location = new Point(154, 376);
+            lbl_precio.Location = new Point(86, 415);
             lbl_precio.Name = "lbl_precio";
             lbl_precio.Size = new Size(32, 27);
             lbl_precio.TabIndex = 2;
@@ -594,7 +608,7 @@
             // 
             // pro_bar
             // 
-            pro_bar.Location = new Point(21, 450);
+            pro_bar.Location = new Point(21, 494);
             pro_bar.Name = "pro_bar";
             pro_bar.Size = new Size(420, 28);
             pro_bar.TabIndex = 0;
@@ -1020,5 +1034,6 @@
         private Label label20;
         private Label label19;
         private Label lbl_codigo;
+        private Label label21;
     }
 }
